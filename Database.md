@@ -1,0 +1,43 @@
+### 1. Database creation  
+From the command line on the VM go to psql and create the dev and test databases:  
+```>> psql```  
+```>> CREATE DATABASE tradyfit_dev;```  
+```>> CREATE DATABASE tradyfit_test;```
+
+###2. Set up
+Since the production app will be using a Postgres DB, it is a good idea to develop locally on the same database.
+In order to communicate the postgres database with the flask application, we need to use the following libraries:  
+- psycopg2: Python adapter for Postgres
+- flask-sqlalchemy: Python ORM (Object-relational mapping). Flask wrapper for SQLAlchemy. SQLAlchemy is a relational database framework that supports several database backends.
+- Flask-Migrate: for database migrations (it makes use of Alembic)
+
+###3. Model definition
+Tables are defined in models.py file
+
+###4. config.py
+In the config.py file we specify the URI for the database we will be using depending on the environment the application is running.  
+
+Amongst other configurations, we specify:  
+```SQLALCHEMY_COMMIT_ON_TEARDOWN = True```  
+This will make automatic database commits at the end of each request we have modified the db.session.
+
+###5. How to run database operations from the shell (using SQLAlchemy queries)
+Thank you to the method make_shell_context() in manage.py, we can query the database tables from the console using the SQLAlchemy syntax. Some examples:  
+```>> python manage.py shell```  
+- Querying rows:  
+```>> User.query.all()```  
+```>> user1 = User.query.filter_by(username='emily34').first()```  
+- Deleting:  
+```>> db.session.delete(user1)```  
+```>> db.session.commit()```
+
+###6.Migrations
+Before database migrations can be maintained, it is necessary to create a migration repository with the init subcommand:  
+```>> python manage.py db init```  
+This command creates a migration folder, where all the migration scripts will be stored.  
+
+Every time we make a change on the db schema, we need to run a db migration. We can use the db migrate subcommand that will generate an automatic migration script:  
+```>> python manage.py db migrate -m “change we’ve made on the database”```  
+
+Then, we should review the script to see if it was correctly generated. And finally we apply the change to the database with the db upgrade command:  
+```>> python manage.py db upgrade```
