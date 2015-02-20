@@ -24,6 +24,8 @@ This will make automatic database commits at the end of each request we have mod
 ###5. How to run database operations from the shell (using SQLAlchemy queries)
 Thank you to the method make_shell_context() in manage.py, we can query the database tables from the console using the SQLAlchemy syntax. Some examples:  
 ```>> python manage.py shell```  
+- Adding default values to DB from file (such as sports categories):  
+```>> Category.insert_categories()```  
 - Querying rows:  
 ```>> User.query.all()```  
 ```>> user1 = User.query.filter_by(username='emily34').first()```  
