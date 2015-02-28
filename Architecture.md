@@ -10,8 +10,8 @@ Why?
 
 Important notes:
  - Followed documentation for [Flask-SQLAlchemy integration](https://sqlalchemy-searchable.readthedocs.org/en/latest/integrations.html)
- - Modified generated migration script to update the [search triggers](https://sqlalchemy-searchable.readthedocs.org/en/latest/alembic_migrations.html). Check the [applied migration script]() for reference.
-- SearchQueryMixin provides search method for ItemQuery. You can chain calls just like when using query filter calls. Here we search for first 50 items that contain the word ‘ball’ ordered by creation time.
+ - Modified generated migration script to update the [search triggers](https://sqlalchemy-searchable.readthedocs.org/en/latest/alembic_migrations.html). Check the [applied migration script]() for reference.  
+- SearchQueryMixin provides the search method for ItemQuery. You can chain calls just like when using query filter calls. Here we search for first 50 items that contain the word ‘ball’ ordered by creation time.  
 `Item.query.search('ball').order_by(Item.timestamp.desc()).limit(50).all()`
 
 Pitfalls:  
