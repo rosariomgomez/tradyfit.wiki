@@ -5,16 +5,16 @@
 ## Search engine for items (Full text indexing)
 Implemented via [SQLAlchemy-Searchable](https://sqlalchemy-searchable.readthedocs.org/en/latest/index.html).  
 
-Why?
-- It can be neatly integrated into Flask-SQLAlchemy using SearchQueryMixin class. It makes use of PostgreSQL built-in TSVectorType class to vectorize string columns and create the search vectors.
+#### Why?
+It can be neatly integrated into Flask-SQLAlchemy using SearchQueryMixin class. It makes use of PostgreSQL built-in TSVectorType class to vectorize string columns and create the search vectors.
 
-How to perform a search:  
+#### How to perform a search:  
 SearchQueryMixin provides the search method for ItemQuery. You can chain calls just like when using query filter calls. Here we search for first 50 items that contain the word ‘ball’ ordered by creation time.  
 `Item.query.search('ball').order_by(Item.timestamp.desc()).limit(50).all()`
 
-Important notes:
+#### Important notes:
  - Followed documentation for [Flask-SQLAlchemy integration](https://sqlalchemy-searchable.readthedocs.org/en/latest/integrations.html)
  - Modified generated migration script to update the [search triggers](https://sqlalchemy-searchable.readthedocs.org/en/latest/alembic_migrations.html). Check the [applied migration script]() for reference.  
 
-Pitfalls:  
+#### Pitfalls:  
 I did a first implementation using Whoosh via [Flask-WhooshAlchemy](https://pythonhosted.org/Flask-WhooshAlchemy/). Problem: it stores the indices in files, so not compatible with Heroku deployment restrictions for accessing the filesystem.
