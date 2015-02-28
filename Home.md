@@ -1,6 +1,5 @@
 ## Welcome to the tradyfit wiki!
 
-## Index of content
 - [Installation requirements](https://github.com/rosariomgomez/tradyfit/wiki/Installation-requirements)  
 All the packages needed in order to run the code in your own machine.
 - [How to run the code](https://github.com/rosariomgomez/tradyfit/wiki/How-to-run-the-code)  
