@@ -1,8 +1,8 @@
-# Database model
+## Database model
 
 ![DB schema](https://github.com/rosariomgomez/tradyfit/blob/master/wiki_images/tradyfit_db_model.png)
 
-# Search engine for items (Full text indexing)
+## Search engine for items (Full text indexing)
 Implemented via [SQLAlchemy-Searchable](https://sqlalchemy-searchable.readthedocs.org/en/latest/index.html). 
 
 Why?
