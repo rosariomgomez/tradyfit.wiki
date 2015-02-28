@@ -9,7 +9,7 @@ Implemented via [SQLAlchemy-Searchable](https://sqlalchemy-searchable.readthedoc
 It can be neatly integrated into Flask-SQLAlchemy using SearchQueryMixin class. It makes use of PostgreSQL built-in TSVectorType class to vectorize string columns and create the search vectors.
 
 #### How to perform a search:  
-SearchQueryMixin provides the search method for ItemQuery. You can chain calls just like when using query filter calls. Here we search for first 50 items that contain the word ‘ball’ ordered by creation time.  
+SearchQueryMixin provides the search method for ItemQuery. You can chain calls just like when using query filter calls. Here we search for the first 50 items that contain the word ‘ball’ ordered by creation time.  
 `Item.query.search('ball').order_by(Item.timestamp.desc()).limit(50).all()`
 
 #### Important notes:
