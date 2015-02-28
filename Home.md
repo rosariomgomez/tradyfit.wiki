@@ -1,7 +1,7 @@
 ## Welcome to the tradyfit wiki!
 
 - [Installation requirements](https://github.com/rosariomgomez/tradyfit/wiki/Installation-requirements)  
-All the packages needed in order to run the code in your own machine.
+All the programs, packages and tools needed in order to run the code in your own machine.
 - [How to run the code](https://github.com/rosariomgomez/tradyfit/wiki/How-to-run-the-code)  
 Step guide explaining how to run the web application, tests and coverage.
 - [Architecture design](https://github.com/rosariomgomez/tradyfit/wiki/Architecture)  
