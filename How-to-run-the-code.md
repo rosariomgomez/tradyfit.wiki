@@ -10,5 +10,5 @@
 * For getting the code coverage:
     - ```python manage.py test --coverage```
     - ```open tmp/coverage/index.html``` to see the report
-* Tests are also run in a CI every time code is pushed to Github in drone.io
+* Tests also run in a CI every time code is pushed to Github in drone.io
     - https://drone.io/github.com/rosariomgomez/tradyfit
