@@ -1,3 +1,4 @@
+* ``cd /vagrant``
 * Run the command ``vagrant up``
      * Vagrant configuration base on ubuntu/trusty64
 * Run the command ``vagrant ssh``
