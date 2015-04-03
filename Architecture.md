@@ -1,3 +1,10 @@
+### Index
+1. Search engine for items (Full text indexing)
+2. External services  
+  2.1. Facebook login  
+  2.2. Amazon S3  
+
+
 ## Search engine for items (Full text indexing)
 Implemented via [SQLAlchemy-Searchable](https://sqlalchemy-searchable.readthedocs.org/en/latest/index.html).  
 
