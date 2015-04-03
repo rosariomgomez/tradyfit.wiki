@@ -13,10 +13,11 @@ I fixed it installing SQLAlchemy via pip install instead of apt-get (added to re
 
 ## Amazon S3 configuration
 - Create an account on http://aws.amazon.com/
-- Create S3 buckets for production, testing and development
+- Create S3 buckets for production and development
 - Create folders inside the bucket to store different data
 - Create an Identity and Access Management user (IAM) different from the AWS account user for security reasons (as recommended [here](http://docs.aws.amazon.com/IAM/latest/UserGuide/Using_WorkingWithGroupsAndUsers.html))  
   - [AWS IAM home](https://console.aws.amazon.com/iam/home#home)
-- Create a Policy to let this user programmatically read and write permissions on the S3 bucket. The user will also need access to the s3:PutObjectAcl API, as once the image is uploaded, the permission will be set to public-read.
+- Create Policies (dev and prod) to let this user programmatically read and write permissions on the S3 buckets. The user will also need access to the s3:PutObjectAcl API, as once the image is uploaded, the permission will be set to public-read.
   - [Policy example](http://stackoverflow.com/questions/21892437/s3-policy-to-allow-a-user-to-put-get-delete-and-modify-permissions)
-- From the "Security Credentials" tab, create an Access Key. Set the Access key ID and Secret Access key as environment variables: S3_KEY, S3_SECRET
+- Attach the policies to the user.  
+- From the "Security Credentials" tab, create an Access Key. Set the Access key ID and Secret Access key as environment variables: S3_KEY, S3_SECRET.
