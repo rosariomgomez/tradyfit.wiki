@@ -1,3 +1,7 @@
+## Database model
+
+![DB schema](https://github.com/rosariomgomez/tradyfit/blob/master/wiki_images/tradyfit_db_model.png)
+
 ### 1. Database creation  
 From the command line on the VM go to psql and create the dev and test databases:  
 ```>> psql```  
