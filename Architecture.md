@@ -15,3 +15,7 @@ SearchQueryMixin provides the search method for ItemQuery. You can chain calls j
 #### Pitfalls:  
 I did a first implementation using Whoosh via [Flask-WhooshAlchemy](https://pythonhosted.org/Flask-WhooshAlchemy/).   
 Problem: it stores the indices in files, so not compatible with Heroku deployment restrictions for accessing the filesystem.
+
+## External services
+### Facebook login
+### Amazon S3
