@@ -13,7 +13,7 @@ I fixed it installing SQLAlchemy via pip install instead of apt-get (added to re
 
 ## Amazon S3 configuration
 - Create an account on http://aws.amazon.com/
-- Create an S3 bucket
+- Create S3 buckets for production, testing and development
 - Create folders inside the bucket to store different data
 - Create an Identity and Access Management user (IAM) different from the AWS account user for security reasons (as recommended [here](http://docs.aws.amazon.com/IAM/latest/UserGuide/Using_WorkingWithGroupsAndUsers.html))  
   - [AWS IAM home](https://console.aws.amazon.com/iam/home#home)
