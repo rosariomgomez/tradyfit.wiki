@@ -27,3 +27,4 @@ Problem: it stores the indices in files, so not compatible with Heroku deploymen
 ### Facebook login
 ### Amazon S3
 Amazon S3 is a popular and reliable storage option for storing files. I will use it to store user avatars and product images.
+I use [boto](https://github.com/boto/boto) Python library for handling the S3 upload.
