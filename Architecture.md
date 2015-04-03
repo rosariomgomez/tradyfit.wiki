@@ -1,4 +1,4 @@
-### Index
+## Index
 1. Search engine for items (Full text indexing)
 2. External services  
   2.1. Facebook login  
