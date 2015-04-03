@@ -1,6 +1,6 @@
 ## Index
-1. Search engine for items (Full text indexing)
-2. External services  
+1. [Search engine for items (Full text indexing)](https://github.com/rosariomgomez/tradyfit/wiki/Architecture#search-engine-for-items-full-text-indexing)
+2. [External services](https://github.com/rosariomgomez/tradyfit/wiki/Architecture#external-services)  
   2.1. Facebook login  
   2.2. Amazon S3  
 
