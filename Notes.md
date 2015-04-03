@@ -19,3 +19,4 @@ I fixed it installing SQLAlchemy via pip install instead of apt-get (added to re
   - [AWS IAM home](https://console.aws.amazon.com/iam/home#home)
 - Create a Policy to let this user programmatically read and write permissions on the S3 bucket. The user will also need access to the s3:PutObjectAcl API, as once the image is uploaded, the permission will be set to public-read.
   - [Policy example](http://stackoverflow.com/questions/21892437/s3-policy-to-allow-a-user-to-put-get-delete-and-modify-permissions)
+- From the "Security Credentials" tab, create an Access Key. Set the Access key ID and Secret Access key as environment variables: S3_KEY, S3_SECRET
