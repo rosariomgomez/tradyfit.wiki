@@ -1,6 +1,4 @@
-## Database model
-
-![DB schema](https://github.com/rosariomgomez/tradyfit/blob/master/wiki_images/tradyfit_db_model.png)
+## Use of Amazon S3 to store images
 
 ## Search engine for items (Full text indexing)
 Implemented via [SQLAlchemy-Searchable](https://sqlalchemy-searchable.readthedocs.org/en/latest/index.html).  
