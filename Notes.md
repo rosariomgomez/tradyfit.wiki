@@ -10,3 +10,11 @@ I had some dependencies problems after installing SQLAlchemy-Searchable.
 The default VM config provided by Udacity installed python-sqlalchemy via `apt-get install`.  
 `python-sqlalchemy` package version for Ubuntu trusty and precise, doesn't contain a [module named "annotation"](http://packages.ubuntu.com/precise/all/python-sqlalchemy/filelist) that is a dependency for `sqlalchemy_utils` (which is a dependency for `sqlalchemy_searchable`) and for instance [the build in drone.io failed](https://drone.io/github.com/rosariomgomez/tradyfit/19).  
 I fixed it installing SQLAlchemy via pip install instead of apt-get (added to requirements.txt and removed from pg_config.sh).
+
+## Amazon S3 configuration
+- Create an account on http://aws.amazon.com/
+- Create an S3 bucket
+- Create an Identity and Access Management user (IAM) different from the AWS account user for security reasons (as recommended here: http://docs.aws.amazon.com/IAM/latest/UserGuide/Using_WorkingWithGroupsAndUsers.html)  
+  - [AWS IAM home](https://console.aws.amazon.com/iam/home#home)
+- Create a Policy to let this user programmatically read and write permissions on the S3 bucket. The user will also need access to the s3:PutObjectAcl API, as once the image is uploaded, the permission will be set to public-read.
+  - [Policy example](http://stackoverflow.com/questions/21892437/s3-policy-to-allow-a-user-to-put-get-delete-and-modify-permissions)
