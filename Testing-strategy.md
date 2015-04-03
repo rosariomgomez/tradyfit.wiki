@@ -1,5 +1,5 @@
 ##Index
-1. Unit tests
+1. [Unit tests](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#unit-tests)
 2. Integration tests
 3. Functional tests
 
