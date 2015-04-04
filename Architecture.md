@@ -33,10 +33,10 @@ In order to interact with the 3rd party log in services, I’ve used flask-oauth
 - Github: https://github.com/lepture/flask-oauthlib  
 - The view code was created following the flask-oauthlib [example provided on github](https://github.com/lepture/flask-oauthlib/blob/master/example/facebook.py)
 
-I’ve created the auth blueprint to include all the code related with the authentication process.
+I’ve created the __auth blueprint__ to include all the code related with the authentication process.
 The config.py file contains the necessary set up for the service. The passwords and API keys are set up as environment variables.
 
-__User model:__
+__User model:__  
 fb_id (facebook_id): unique not nullable  
 email: unique not nullable  
 
