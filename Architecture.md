@@ -43,5 +43,5 @@ email: unique not nullable
 The user's avatar is pulled from facebook the first time the user log in and stored in an S3 bucket.
 
 ### Amazon S3
-Amazon S3 is a popular and reliable storage option for storing files. I will use it to store user avatars and product images. Details on how to configure it [here](https://github.com/rosariomgomez/tradyfit/wiki/Notes#amazon-s3-configuration).
+Amazon S3 is a popular and reliable storage option for storing files. I've used it to store user avatars and product images. Details on how to configure it [here](https://github.com/rosariomgomez/tradyfit/wiki/Notes#amazon-s3-configuration).
 - I use [boto](https://github.com/boto/boto) Python library for handling the S3 upload.
