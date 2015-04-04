@@ -25,6 +25,23 @@ Problem: it stores the indices in files, so not compatible with Heroku deploymen
 
 ## External services
 ### Facebook login
+The reason of implementing social login instead of a personal sign up system is to avoid storing sensible users’ information.  
+
+In order to interact with the 3rd party log in services, I’ve used flask-oauthlib that implements Oauth.  
+
+- Documentation: https://flask-oauthlib.readthedocs.org/en/latest/
+- Github: https://github.com/lepture/flask-oauthlib  
+- The view code was created following the flask-oauthlib [example provided on github](https://github.com/lepture/flask-oauthlib/blob/master/example/facebook.py)
+
+I’ve created the auth blueprint to include all the code related with the authentication process.
+The config.py file contains the necessary set up for the service. The passwords and API keys are set up as environment variables.
+
+__User model:__
+fb_id (facebook_id): unique not nullable  
+email: unique not nullable  
+
+The user's avatar is pulled from facebook the first time the user log in and stored in an S3 bucket.
+
 ### Amazon S3
 Amazon S3 is a popular and reliable storage option for storing files. I will use it to store user avatars and product images. Details on how to configure it [here](https://github.com/rosariomgomez/tradyfit/wiki/Notes#amazon-s3-configuration).
 - I use [boto](https://github.com/boto/boto) Python library for handling the S3 upload.
