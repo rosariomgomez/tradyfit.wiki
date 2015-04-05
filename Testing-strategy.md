@@ -3,8 +3,8 @@
 2. [Unit tests](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#unit-tests)  
   2.1. [CI with drone.io](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#continuous-integration-with-droneio)
 3. [Integration tests](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#integration-tests) 
-4. [Functional tests](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#functional-tests) 
-  4.1. [Tests in the cloud with Sauce Labs]()
+4. [Functional tests](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#functional-tests)   
+  4.1. [Tests in the cloud with Sauce Labs](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#running-the-tests-in-the-cloud-with-sauce-labs)
 
 ### Behavior Driven Development
 The idea of following BDD is to focus the test suite on the behavior of the application as a whole.
