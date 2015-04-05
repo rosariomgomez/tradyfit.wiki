@@ -8,6 +8,8 @@
 The idea of following BDD is to focus the test suite on the behavior of the application as a whole.
 Writing first a test describing the feature's functionality before coding it, helps to understand on a higher level what are the expectations from a user point of view.  
 
+![BDD cycle](https://github.com/rosariomgomez/tradyfit/blob/master/wiki_images/bdd_cycle.jpg)
+
 - I use the [behave](https://pythonhosted.org/behave) testing framework to write the __feature behaviors__. It make use of the Gherkin Syntax: 
  - Scenario:  
      - Given  
