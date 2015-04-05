@@ -1,7 +1,21 @@
 ##Index
-1. [Unit tests](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#unit-tests)
-2. Integration tests
-3. Functional tests
+1. [Behavior Driven Development](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#behavior-driven-development)
+2. [Unit tests](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#unit-tests)
+3. Integration tests
+4. Functional tests
+
+### Behavior Driven Development
+The idea of following BDD is to focus the test suite on the behavior of the application as a whole.
+Writing first a test describing the feature's functionality before coding it, helps to understand on a higher level what are the expectations from a user point of view.  
+
+- I use the [behave](https://pythonhosted.org/behave) testing framework to write the __feature behaviors__. It make use of the Gherkin Syntax: 
+ - Scenario:  
+     - Given  
+     - When  
+     - Then
+- Those behaviors are linked to a __steps file__ where the Python code is written for verification of the scenarios. I chose to write those acceptance tests at a browser level. For doing this I created a testing framework by using the [Selenium WebDriver API](http://selenium.googlecode.com/git/docs/api/py/api.html) in conjunction with the unittest library.
+- After writing the acceptance test, I write the integration/unit test to test the code at the granular level.
+
 
 ### Unit tests
 Test methods in isolation. Mock any external call to other methods.  
