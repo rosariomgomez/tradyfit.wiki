@@ -18,7 +18,7 @@ Writing first a test describing the feature's functionality before coding it, he
      - When  
      - Then
 - Those behaviors are linked to a __steps file__ where the Python code is written for verification of the scenarios. I chose to write those acceptance tests at a browser level. For doing this I created a testing framework by using the [Selenium WebDriver API](http://selenium.googlecode.com/git/docs/api/py/api.html) in conjunction with the unittest library.
-- After writing the acceptance test, I write the integration/unit test to test the code at the granular level.
+- After writing the acceptance test, I write the integration/unit test to test the code at a granular level.
 
 ### Unit tests
 Test methods in isolation. Mock any external call to other methods.  
