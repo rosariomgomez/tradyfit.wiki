@@ -32,7 +32,7 @@ Then, in the test function ``test_login_user_fb_auth(self)`` inside the file ``t
 - To ensure a mock is being called, you can make use of the built in instance method from the Mock class ``assert_called_with()``. Example: ``mock_save_avatar.assert_called_with('http://test-image.png')``
 
 #### Continuous integration with drone.io
-Any new changes to my source code (every time I push code to Github) will trigger a build. It creates a new virtual machine with the set up specified: environment variables, databases and the build commands.  
+Any new changes to my source code (every time I push code to Github) will trigger a build. It creates a new virtual machine with the set up specified: environment variables, databases and the build commands, and then it runs the tests. 
 
 - [Builds history](https://drone.io/github.com/rosariomgomez/tradyfit)
 
