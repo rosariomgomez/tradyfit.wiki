@@ -21,3 +21,7 @@ I fixed it installing SQLAlchemy via pip install instead of apt-get (added to re
   - [Policy example](http://stackoverflow.com/questions/21892437/s3-policy-to-allow-a-user-to-put-get-delete-and-modify-permissions)
 - Attach the policies to the user.  
 - From the "Security Credentials" tab, create an Access Key. Set the Access key ID and Secret Access key as environment variables: S3_KEY, S3_SECRET.
+
+## Forms for uploading files
+Remember to set the enctype of the HTML form to multipart/form-data:  
+<form action="" method=post enctype=multipart/form-data>
