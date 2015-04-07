@@ -33,8 +33,13 @@ Any new changes to my source code (every time I push code to Github) will trigge
 - [Builds history](https://drone.io/github.com/rosariomgomez/tradyfit)
 
 ### Integration tests
-
+Test feature functionality without browser interaction.
 
 ### Acceptance tests
+Test feature functionality with browser interaction.
+In order to not DRY, I created the following files:
+- ```functional/helper.py``` contains the necessary code to connect with the RemoteWebdriver server and launch our application in a thread.
+- ```functional/page.py``` defines page objects. A page object represents an area in the web application UI that the test is interacting with (home page, item page...). 
+- ```functional/locators.py``` define all the elements (and their locators) that the tests will be interacting with, so if we change the locator of an element, this is the only place where the change is needed.
 
 #### Running the tests in the cloud with Sauce Labs
