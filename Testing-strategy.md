@@ -40,6 +40,10 @@ Test feature functionality with browser interaction.
 In order to not DRY, I created the following files:
 - ```functional/helper.py``` contains the necessary code to connect with the RemoteWebdriver server and launch our application in a thread.
 - ```functional/page.py``` defines page objects. A page object represents an area in the web application UI that the test is interacting with (home page, item page...). 
-- ```functional/locators.py``` define all the elements (and their locators) that the tests will be interacting with, so if we change the locator of an element, this is the only place where the change is needed.
+- ```functional/locators.py``` define all the elements (and their locators) that the tests will be interacting with, so if we change the locator of an element, this is the only place where the change is needed.  
+
+__Some notes:__
+- Try to use id (#) and class (.) attributes for locators whenever is possible 
+- Use explicit waits to meet all browser requirements
 
 #### Running the tests in the cloud with Sauce Labs
