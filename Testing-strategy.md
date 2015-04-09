@@ -5,6 +5,7 @@
 3. [Integration tests](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#integration-tests) 
 4. [Functional tests](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#functional-tests)   
   4.1. [Tests in the cloud with Sauce Labs](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#running-the-tests-in-the-cloud-with-sauce-labs)
+5. Notes
 
 ### Behavior Driven Development
 The idea of following BDD is to focus the test suite on the behavior of the application as a whole.
@@ -47,3 +48,7 @@ __Some notes:__
 - Use explicit waits to meet all browser requirements
 
 #### Running the tests in the cloud with Sauce Labs
+
+### Notes
+Mocking:
+- In order to unit test form validation for file uploading, I had to mock a file, by using the specifications from the FileStorage class. That was the only way I was able to pass the FileRequired validation (``test_create_item_form``)
