@@ -5,7 +5,7 @@
 3. [Integration tests](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#integration-tests) 
 4. [Functional tests](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#functional-tests)   
   4.1. [Tests in the cloud with Sauce Labs](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#running-the-tests-in-the-cloud-with-sauce-labs)
-5. Notes
+5. [Notes](https://github.com/rosariomgomez/tradyfit/wiki/Testing-strategy#notes)
 
 ### Behavior Driven Development
 The idea of following BDD is to focus the test suite on the behavior of the application as a whole.
