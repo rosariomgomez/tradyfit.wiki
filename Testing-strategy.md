@@ -21,13 +21,21 @@ __Note:__ In the future, I'm planning to include the [behave](https://pythonhost
 Test methods in isolation. Mock any external call to other methods.  
 
 __Some notes on making mocks work:__
-- When mocking an imported method inside the function in test, the import in the test should be made in the same way it is made in the code.  
+- When mocking an imported method inside the function in test, we must ensure that we patch the name used by the system under test. __The basic principle is that you patch where an object is looked up, which is not necessarily the same place as where it is defined.__ There are two scenarios:  
+
 __Example:__  
+1. When the import is common:  
 In the ``facebook_authorized()`` method from the view ``app/auth/views.py``, there's a call to the method ``helpers.save_avatar()``. The import is made by calling ``from app.main import helpers``.  
 Then, in the test function ``test_login_user_fb_auth(self)`` inside the file ``tests/unit/auth/test_auth_views.py``, the import is made in the same way and we can patch the save_avatar method by doing: ``with patch.object(helpers, 'save_avatar', mock_save_avatar):``   
 
+2. When there is already a reference to the method we want to patch
+In the ``create()`` method from the view ``app/main/views.py``, there's a call to the method ``save_item_image()``. The import is made by calling ``from .helpers import save_item_image``.
+Then, in the test function we need to make the import of the view where we have the method we want to test and patch the call to save_item_image by writing ``@patch('app.main.views.save_item_image')``  
+
 - To ensure a mock is being called, you can make use of the built in instance method from the Mock class ``assert_called_with()``. Example: ``mock_save_avatar.assert_called_with('http://test-image.png')``
 
+- More info in the [patch documentation](http://mock.readthedocs.org/en/latest/patch.html#where-to-patch).  
+  
 #### Continuous integration with drone.io
 Any new changes to my source code (every time I push code to Github) will trigger a build. It creates a new virtual machine with the set up specified: environment variables, databases and the build commands, and then it runs the tests (unit and integration). 
 
