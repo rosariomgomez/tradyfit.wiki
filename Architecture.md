@@ -74,3 +74,10 @@ See the returned value of a malicious request:
 ``Your IP is <script>alert(1)</script>``  
 
 In order to avoid storing this useless information, I first check whether or not this string represents a valid IP address (IPv4 or IPv6) by using the ``ipaddr`` library (which is also used by the maxminddb library):  
+```
+>> import ipaddr
+>> ipaddr.IPAddress('127.0.0.1')
+IPv4Address('127.0.0.1')
+>> ipaddr.IPAddress('foo')
+ValueError: 'fooo' does not appear to be an IPv4 or IPv6 address
+```
