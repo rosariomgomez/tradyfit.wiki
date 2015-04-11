@@ -27,8 +27,10 @@ I fixed it installing SQLAlchemy via pip install instead of apt-get (added to re
 ## Uploading files
 
 #### Forms
-Remember to set the enctype of the HTML form to multipart/form-data:  
-``<form action="" method=post enctype=multipart/form-data>``
+- Remember to set the enctype of the HTML form to multipart/form-data:  
+``<form action="" method=post enctype=multipart/form-data>``  
+
+- Remember to include ``{{ form.hidden_tag() }}`` that will get replaced with a hidden field that implements the CSRF prevention (handled by Flask-WTF)
 
 #### Maximum size
 In order to avoid the upload of big images, I've set up the ``MAX_CONTENT_LENGTH`` variable in the ``config.py`` file. If a file with size bigger than this variable is tried to be uploaded, a 413 error will be raised, which is captured and a proper template is displayed.  
