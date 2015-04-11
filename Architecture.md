@@ -59,7 +59,7 @@ I use the [maxminddb python library](https://github.com/maxmind/MaxMind-DB-Reade
 I use the ``request.access_route`` [method](https://github.com/mitsuhiko/werkzeug/blob/bf2456f11972f00b0156aa4f9a7f7d2cd7674970/werkzeug/wrappers.py#L608) to get the user's IP by accessing to the first value of the list.
 This method uses the ``HTTP_X_FORWARDED_FOR`` header if available, if not, it returns the ``REMOTE_ADDR`` (which will return the proxy server address (Heroku) instead of the actual user making the request) 
 
-The user can easily modify the HTTP_X_FORWARDED_FOR value on its request. See the code below:
+The user can easily modify the HTTP_X_FORWARDED_FOR value on its request.
 ```
 def get_ip():  
  return request.access_route[0]  
@@ -71,4 +71,6 @@ def index():
   
 See the returned value of a malicious request:  
 ```~$ curl -H "X-Forwarded-For: <script>alert(1)</script>" http://0.0.0.0:5000```  
-``Your IP is <script>alert(1)</script>``
+``Your IP is <script>alert(1)</script>``  
+
+In order to avoid storing this useless information, I first check whether or not this string represents a valid IP address (IPv4 or IPv6) by using the ``ipaddr`` library (which is also used by the maxminddb library):  
