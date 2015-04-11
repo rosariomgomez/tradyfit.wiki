@@ -3,7 +3,7 @@
 2. [External services](https://github.com/rosariomgomez/tradyfit/wiki/Architecture#external-services)  
   2.1. [Facebook login](https://github.com/rosariomgomez/tradyfit/wiki/Architecture#facebook-login)  
   2.2. [Amazon S3](https://github.com/rosariomgomez/tradyfit/wiki/Architecture#amazon-s3)  
-
+3. Geolocation
 
 ## Search engine for items (Full text indexing)
 Implemented via [SQLAlchemy-Searchable](https://sqlalchemy-searchable.readthedocs.org/en/latest/index.html).  
@@ -49,3 +49,9 @@ Amazon S3 is a popular and reliable storage option for storing files. I've used 
     - __Maximum size:__ Specified in `config.py` file via `MAX_CONTENT_LENGTH` constant. If user tries to upload a file bigger than 3MB, a 413 (File too large) error is raised. I capture it via error_handler and redirect to the item form.
     - __Allowed file extensions:__ Verified via FileAllowed method from flask_wtf.file library in ItemForm validators.
     - __Filename extension:__ In order to save the image in S3 with the correct extension, we need to extract it from the filename. Although I'm not using the filename provided from the user as destination filename, I use werkzeug.secure_filename() to extract the filename extension (for example it will remove ../..).
+
+## Geolocation
+The geolocation data I store in the User class consist of: country, state (if country is US), city, latitude and longitude. 
+All this information is extracted from the user's IP, by looking into the [Free GeoLite2 City](http://dev.maxmind.com/geoip/geoip2/geolite2/) MaxMind DB (a binary file format that stores data indexed by IP address subnets).  
+I use the ``maxminddb`` [python library](https://github.com/maxmind/MaxMind-DB-Reader-python) to interact with the MaxMind DB in my application.
+
