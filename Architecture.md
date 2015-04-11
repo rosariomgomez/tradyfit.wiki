@@ -51,7 +51,24 @@ Amazon S3 is a popular and reliable storage option for storing files. I've used 
     - __Filename extension:__ In order to save the image in S3 with the correct extension, we need to extract it from the filename. Although I'm not using the filename provided from the user as destination filename, I use werkzeug.secure_filename() to extract the filename extension (for example it will remove ../..).
 
 ## Geolocation
-The geolocation data I store in the User class consist of: country, state (if country is US), city, latitude and longitude. 
+The geolocation data is stored in the User class and consist of: country, state (if country is US), city, latitude and longitude. 
 All this information is extracted from the user's IP, by looking into the [Free GeoLite2 City](http://dev.maxmind.com/geoip/geoip2/geolite2/) MaxMind DB (a binary file format that stores data indexed by IP address subnets).  
 I use the [maxminddb python library](https://github.com/maxmind/MaxMind-DB-Reader-python) to interact with the MaxMind DB in my application.
 
+#### Extracting user's IP security concerns
+I use the ``request.access_route`` [method](https://github.com/mitsuhiko/werkzeug/blob/bf2456f11972f00b0156aa4f9a7f7d2cd7674970/werkzeug/wrappers.py#L608) to get the user's IP by accessing to the first value of the list.
+This method uses the ``HTTP_X_FORWARDED_FOR`` header if available, if not, it returns the ``REMOTE_ADDR`` (which will return the proxy server address (Heroku) instead of the actual user making the request) 
+
+The user can easily modify the HTTP_X_FORWARDED_FOR value on its request. See the code below:
+```
+def get_ip():  
+ return request.access_route[0]  
+  
+@main.route('/')  
+def index():  
+  return 'Your IP is ' + get_ip()  
+```  
+  
+See the returned value of a malicious request:  
+```~$ curl -H "X-Forwarded-For: <script>alert(1)</script>" http://0.0.0.0:5000```  
+``Your IP is <script>alert(1)</script>``
