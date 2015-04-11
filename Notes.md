@@ -24,6 +24,13 @@ I fixed it installing SQLAlchemy via pip install instead of apt-get (added to re
 - Attach the policies to the users (one user for production, another for dev and test).  
 - From the "Security Credentials" tab, create an Access Key. Set the Access key ID and Secret Access key as environment variables: S3_KEY, S3_SECRET.
 
-## Forms with uploading files
+## Uploading files
+
+#### Forms
 Remember to set the enctype of the HTML form to multipart/form-data:  
 ``<form action="" method=post enctype=multipart/form-data>``
+
+#### Maximum size
+In order to avoid the upload of big images, I've set up the ``MAX_CONTENT_LENGTH`` variable in the config file. If a file with size bigger than this variable is tried to be uploaded, a 413 error will be raised, which is captured and a proper template is displayed.  
+__Note__: I've tried to redirect instead of render the template but it didn't work. Not quite sure why...
+
