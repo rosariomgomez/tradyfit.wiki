@@ -31,6 +31,6 @@ Remember to set the enctype of the HTML form to multipart/form-data:
 ``<form action="" method=post enctype=multipart/form-data>``
 
 #### Maximum size
-In order to avoid the upload of big images, I've set up the ``MAX_CONTENT_LENGTH`` variable in the config file. If a file with size bigger than this variable is tried to be uploaded, a 413 error will be raised, which is captured and a proper template is displayed.  
+In order to avoid the upload of big images, I've set up the ``MAX_CONTENT_LENGTH`` variable in the ``config.py`` file. If a file with size bigger than this variable is tried to be uploaded, a 413 error will be raised, which is captured and a proper template is displayed.  
 __Note__: I've tried to redirect instead of render the template but it didn't work. Not quite sure why...
 
