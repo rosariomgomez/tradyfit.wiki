@@ -3,7 +3,7 @@
 2. [External services](https://github.com/rosariomgomez/tradyfit/wiki/Architecture#external-services)  
   2.1. [Facebook login](https://github.com/rosariomgomez/tradyfit/wiki/Architecture#facebook-login)  
   2.2. [Amazon S3](https://github.com/rosariomgomez/tradyfit/wiki/Architecture#amazon-s3)  
-3. Geolocation
+3. [Geolocation](https://github.com/rosariomgomez/tradyfit/wiki/Architecture#geolocation) 
 
 ## Search engine for items (Full text indexing)
 Implemented via [SQLAlchemy-Searchable](https://sqlalchemy-searchable.readthedocs.org/en/latest/index.html).  
@@ -53,5 +53,5 @@ Amazon S3 is a popular and reliable storage option for storing files. I've used 
 ## Geolocation
 The geolocation data I store in the User class consist of: country, state (if country is US), city, latitude and longitude. 
 All this information is extracted from the user's IP, by looking into the [Free GeoLite2 City](http://dev.maxmind.com/geoip/geoip2/geolite2/) MaxMind DB (a binary file format that stores data indexed by IP address subnets).  
-I use the ``maxminddb`` [python library](https://github.com/maxmind/MaxMind-DB-Reader-python) to interact with the MaxMind DB in my application.
+I use the [maxminddb python library](https://github.com/maxmind/MaxMind-DB-Reader-python) to interact with the MaxMind DB in my application.
 
