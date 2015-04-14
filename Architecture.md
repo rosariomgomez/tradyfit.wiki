@@ -90,5 +90,5 @@ Country and State fields are populated from Country and State classes, coming fr
 
 Latitude and longitude attributes will be extracted from the city, state, country information by using the [geopy](https://github.com/geopy/geopy) library.  
 Example:  
-``>> geolocator.geocode('Mountain View, CA, US')  
-Location((37.3855745, -122.08205, 0.0))``
+```>> geolocator.geocode('Mountain View, CA, US')  
+ Location((37.3855745, -122.08205, 0.0))```
