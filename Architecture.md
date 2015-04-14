@@ -86,6 +86,6 @@ ValueError: 'fooo' does not appear to be an IPv4 or IPv6 address
 If the IP doesn’t match any geolocation information or for example the IP belongs to a proxy, the nearby search will not be performed.
 To solve this problem, the user can manually modify their location on their profile settings.  
 
-Country and State fields are populated from Country and State classes, coming from the [geonamescache python library](https://github.com/yaph/geonamescache). City should be filled by the user.  
+Country and State fields are populated from Country and State classes, coming from the [geonamescache](https://github.com/yaph/geonamescache) python library. City should be filled by the user.  
 
-Latitude and longitude attributes will be extracted from the city, state, country information by using the [geopy library](https://github.com/geopy/geopy).
+Latitude and longitude attributes will be extracted from the city, state, country information by using the [geopy](https://github.com/geopy/geopy) library.
