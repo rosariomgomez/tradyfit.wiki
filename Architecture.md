@@ -88,7 +88,7 @@ To solve this problem, the user can manually modify their location on their prof
 
 Country and State fields are populated from Country and State classes, coming from the [geonamescache](https://github.com/yaph/geonamescache) python library. City should be filled by the user.  
 
-Latitude and longitude attributes will be extracted from the city, state, country information by using the [geopy](https://github.com/geopy/geopy) library.  
+Latitude and longitude attributes will be extracted from the city, state, country information by using the [geopy](https://github.com/geopy/geopy) library to interact with the [GoogleV3 geocoder service](https://developers.google.com/maps/documentation/geocoding/).  
 Example:  
 ```
 >> geolocator.geocode('Mountain View, CA, US')
