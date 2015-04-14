@@ -51,7 +51,7 @@ Amazon S3 is a popular and reliable storage option for storing files. I've used 
     - __Filename extension:__ In order to save the image in S3 with the correct extension, we need to extract it from the filename. Although I'm not using the filename provided from the user as destination filename, I use werkzeug.secure_filename() to extract the filename extension (for example it will remove ../..).
 
 ## Geolocation
-The geolocation data is stored in the User class and consist of: country, state (if country is US), city, latitude and longitude. 
+The geolocation data is stored in the User class and consist of: country, state, city, latitude and longitude. 
 All this information is extracted from the user's IP, by looking into the [Free GeoLite2 City](http://dev.maxmind.com/geoip/geoip2/geolite2/) MaxMind DB (a binary file format that stores data indexed by IP address subnets).  
 I use the [maxminddb python library](https://github.com/maxmind/MaxMind-DB-Reader-python) to interact with the MaxMind DB in my application.
 
@@ -81,3 +81,11 @@ IPv4Address('127.0.0.1')
 >> ipaddr.IPAddress('foo')
 ValueError: 'fooo' does not appear to be an IPv4 or IPv6 address
 ```
+
+#### When geolocation data is not available
+If the IP doesn’t match any geolocation information or for example the IP belongs to a proxy, the nearby search will not be performed.
+To solve this problem, the user can manually modify their location on their profile settings.  
+
+Country and State fields are populated from Country and State classes, coming from the [geonamescache python library](https://github.com/yaph/geonamescache). City should be filled by the user.  
+
+Latitude and longitude attributes will be extracted from the city, state, country information by using the [geopy library](https://github.com/geopy/geopy).
