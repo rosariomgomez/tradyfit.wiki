@@ -58,10 +58,11 @@ __Some notes:__
 #### Running the tests in the cloud with Sauce Labs
 
 ### Notes
-Mocking:
+__Mocking:__
 - In order to unit test form validation for file uploading, I had to mock a file, by using the specifications from the FileStorage class. That was the only way I was able to pass the FileRequired validation (``test_create_item_form``)  
 
-Remove connection on tearDown:  
+__Remove connection on tearDown:__ 
+
 If the connection is not removed, it stays idle. After running several tests (the error occurs to me when adding the 117 test case), sqlalchemy is using all the connections and an Operational error occur.
 I solved it by adding: ``db.get_engine(self.app).dispose()``  
 Found solution [here](http://stackoverflow.com/questions/18291180/flask-unittest-and-sqlalchemy-using-all-connections)
