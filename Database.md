@@ -4,6 +4,8 @@
 
 msgs_unread is loaded ``lazy='dynamic'`` so when we have the user instance, we also have the unread messages and we can ask for len(msg_unread) without triggering a query. (This is very important because we will be calling len(current_user.msg_unread) to display an "Unread notifications" icon in the NavBar (printed in each request when the user is logged in).  
 
+On messages table: deletes for foreign keys sender_id, receiver_id and item_id are set to ``ondelete=NULL``, so if a user or item is deleted the message is still available.  
+
 
 ### 1. Database creation  
 From the command line on the VM go to psql and create the dev and test databases:  
