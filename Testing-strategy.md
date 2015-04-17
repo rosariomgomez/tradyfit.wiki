@@ -65,6 +65,6 @@ __Remove connection on tearDown:__
 
 If the connection is not removed, it stays idle. After running several tests (the error occurs to me when adding the 117 test case), sqlalchemy is using all the connections and an Operational error occur.
 I solved it by adding: ``db.get_engine(self.app).dispose()``  
-Found solution [here](http://stackoverflow.com/questions/18291180/flask-unittest-and-sqlalchemy-using-all-connections)
-I confirmed it by running ``ps aux | grep tradyfit_test`` during test execution, and found several open connections in idle status:
+Found solution [here](http://stackoverflow.com/questions/18291180/flask-unittest-and-sqlalchemy-using-all-connections)  
+I confirmed it by running ``ps aux | grep tradyfit_test`` during test execution, and found several open connections in idle status:  
 Example ``postgres 31101  0.0  2.0 168056 10484 ?        Ss   22:27   0:00 postgres: vagrant tradyfit_test [local] idle`` 
