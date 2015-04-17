@@ -2,9 +2,26 @@
 
 ![DB schema](https://github.com/rosariomgomez/tradyfit/blob/master/wiki_images/tradyfit_db_model.png)
 
-msgs_unread is loaded ``lazy='dynamic'`` so when we have the user instance, we also have the unread messages and we can ask for len(msg_unread) without triggering a query. (This is very important because we will be calling len(current_user.msg_unread) to display an "Unread notifications" icon in the NavBar (printed in each request when the user is logged in).  
+__Users:__
+- Primary key: id
+- Relationships:  
+  - items: 
+    - A query to the resource is returned when a user is loaded (``lazy='dynamic'``)
+    - When a user is deleted, all her items are also deleted (``cascade='all, delete-orphan'``)  
+  - msgs_sent:
+    - A query to the resource is returned when a user is loaded (``lazy='dynamic'``)
+    - Specific relation: ``primaryjoin="User.id==Message.sender_id"``
+  - msgs_received:
+    - A query to the resource is returned when a user is loaded (``lazy='dynamic'``)
+    - Specific relation: ``primaryjoin="User.id==Message.receiver_id"``
+  - msgs_unread:
+    - Unread messages are loaded on demand the first time they are accessed (``lazy='select'``)  
+      This is very important because we will be calling len(current_user.msg_unread) to display an "Unread notifications" icon in the NavBar (printed in each request when the user is logged in) so we need to make sure to not trigger a query each time we access the resource  
+    - Specific relation: ``primaryjoin="and_(User.id==Message.receiver_id, Message.unread==True)"``  
 
-On messages table: deletes for foreign keys sender_id, receiver_id and item_id are set to ``ondelete='SET NULL'``, so if a user or item is deleted the message is still available.  
+__Messages:__
+  - Primary key: id
+  - Deletes for foreign keys: sender_id, receiver_id and item_id are set to ``ondelete='SET NULL'``, so if a user or item is deleted the message is still available.  
 
 
 ### 1. Database creation  
